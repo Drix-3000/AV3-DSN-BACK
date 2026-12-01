@@ -5,7 +5,7 @@ const cors = require("cors")
 
 const app = express();
 
-app.use(cors());
+app.use(cors({origin: "http://public-ip"}));
 app.use(express.json());
 
 // Routes
@@ -22,7 +22,7 @@ app.get("/", (req, res) => {
 app.use("/", products);
 app.use("/", users);
 
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT;
 
 app.listen(PORT, () => {
     console.log(`Servidor rodando na porta ${PORT}`);
